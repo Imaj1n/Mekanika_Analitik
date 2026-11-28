@@ -1,0 +1,342 @@
+---
+title: "Transformasi Kanonik & Dekoupling Osilator Tergandeng ($k_1 = k_2$)"
+author: "Kelompok 1"
+format:
+  revealjs:
+    theme: [simple, ../custom.scss]
+    slide-number: true
+    transition: slide
+    math: mathjax
+    scrollable: true
+    center: false
+    fontsize: 28px
+---
+
+## Permasalahan Utama
+
+Mengubah Hamiltonian **dua osilator identik saling tergandeng** ($m_1 = m_2 = m$, $k_1 = k_2 = k_0$) menjadi **dua osilator harmonik 1D yang independen** melalui transformasi kanonik $(q_1, q_2, p_1, p_2) \to (Q_+, Q_-, P_+, P_-)$.
+
+::: {.columns}
+::: {.column width="50%"}
+**Hamiltonian Awal ($H$)**
+
+$$
+\begin{aligned}
+H &= \frac{p_1^2 + p_2^2}{2m} \\
+  &\quad + \frac{1}{2}(k+k_0)(q_1^2 + q_2^2) \\
+  &\quad - k q_1 q_2
+\end{aligned}
+$$
+
+* Ada **suku kopling $-k q_1 q_2$** pada potensial.
+* Gerak $q_1$ dan $q_2$ saling bergantung.
+:::
+
+::: {.column width="50%"}
+**Target Hamiltonian Akhir ($K$)**
+
+$$
+\begin{aligned}
+K(Q, P) &= K_+(Q_+, P_+) \\
+        &\quad + K_-(Q_-, P_-)
+\end{aligned}
+$$
+
+* Terpisah menjadi jumlah dua Hamiltonian osilator 1D independen ($K_+$ dan $K_-$).
+* Tidak ada suku silang $P_+ P_-$ maupun $Q_+ Q_-$.
+:::
+:::
+
+---
+
+## 4 Fungsi Pembangkit Transformasi Kanonik
+
+Dari prinsip Hamilton termodifikasi, terdapat 4 tipe fungsi pembangkit $F_a$ bergantung pada pasangan variabel bebas yang dipilih:
+
+| Tipe | Fungsi Pembangkit | Definisi Dasar (Prinsip Hamilton Termodifikasi) | Persamaan Transformasi |
+| :--- | :--- | :--- | :--- |
+| **Tipe 1** | $F_1(q, \bar{q}, t)$ | $\sum_i p_i \dot{q}_i - H = \sum_i \bar{p}_i \dot{\bar{q}}_i - \bar{H} + \dfrac{dF_1}{dt}$ | $p_i = \dfrac{\partial F_1}{\partial q_i}, \quad \bar{p}_i = -\dfrac{\partial F_1}{\partial \bar{q}_i}$ |
+| **Tipe 2** | $F_2(q, \bar{p}, t)$ | $\sum_i p_i \dot{q}_i - H = -\sum_i \bar{q}_i \dot{\bar{p}}_i - \bar{H} + \dfrac{dF_2}{dt}$ | $p_i = \dfrac{\partial F_2}{\partial q_i}, \quad \bar{q}_i = \dfrac{\partial F_2}{\partial \bar{p}_i}$ |
+| **Tipe 3** | $F_3(p, \bar{q}, t)$ | $-\sum_i q_i \dot{p}_i - H = \sum_i \bar{p}_i \dot{\bar{q}}_i - \bar{H} + \dfrac{dF_3}{dt}$ | $q_i = -\dfrac{\partial F_3}{\partial p_i}, \quad \bar{p}_i = -\dfrac{\partial F_3}{\partial \bar{q}_i}$ |
+| **Tipe 4** | $F_4(p, \bar{p}, t)$ | $-\sum_i q_i \dot{p}_i - H = -\sum_i \bar{q}_i \dot{\bar{p}}_i - \bar{H} + \dfrac{dF_4}{dt}$ | $q_i = -\dfrac{\partial F_4}{\partial p_i}, \quad \bar{q}_i = \dfrac{\partial F_4}{\partial \bar{p}_i}$ |
+
+Pada keempat tipe ($a = 1, 2, 3, 4$), berlaku $\bar{H} = H + \dfrac{\partial F_a}{\partial t}$ (dan $\bar{H} = H$ jika tak bergantung waktu).
+
+---
+
+## Strategi Menghilangkan Suku Silang
+
+Dengan $k_1 = k_2 = k_0$, potensialnya dapat ditulis ulang dengan melengkapkan kuadrat:
+
+$$
+V(q_1, q_2) = \frac{1}{2}(k+k_0)(q_1^2 + q_2^2) - k q_1 q_2 = \frac{1}{2}k_0(q_1^2 + q_2^2) + \frac{1}{2}k(q_1 - q_2)^2
+$$
+
+Perhatikan sumber masalah di potensialnya: suku pengganggunya adalah $(q_1 - q_2)^2$. Alih-alih menghitung vektor eigen matriks $[V]$, langsung saja definisikan koordinat baru dari selisih dan jumlah posisinya:
+
+$$
+Q_+ = q_1 + q_2, \qquad Q_- = q_1 - q_2
+$$
+
+Gunakan identitas aljabar biasa:
+
+$$
+(q_1 + q_2)^2 + (q_1 - q_2)^2 = 2(q_1^2 + q_2^2) \implies q_1^2 + q_2^2 = \frac{1}{2}(Q_+^2 + Q_-^2)
+$$
+
+Langsung terlihat bahwa $q_1^2 + q_2^2$ dan $(q_1 - q_2)^2 = Q_-^2$ sama-sama bebas suku silang! Selanjutnya, gunakan $F_2(q, P)$ untuk menurunkan $(p_1, p_2)$ terhadap $(P_+, P_-)$ agar energi kinetik $T$ juga bebas suku silang secara sah kanonik.
+
+---
+
+## Bentuk Umum $F_2$ pada Transformasi Titik
+
+Kita telah mendefinisikan koordinat baru sebagai jumlah dan selisih koordinat lama:
+
+$$
+Q_+ = q_1 + q_2, \qquad Q_- = q_1 - q_2
+$$
+
+* Dari aturan Tipe 2, berlaku $Q_i = \dfrac{\partial F_2}{\partial P_i}$ (dengan $i \in \{+, -\}$). Karena $Q_+, Q_-$ tidak mengandung $P_+, P_-$, integrasi langsung terhadap $P_+$ dan $P_-$ menghasilkan:
+  $$F_2 = P_+ Q_+ + P_- Q_- + g(q_1, q_2)$$
+* Agar momentum lama hanya bergantung pada $P_+, P_-$ (saat $P_+ = P_- = 0$, maka $p_1 = p_2 = 0$), kita pilih $g(q_1, q_2) = 0$:
+
+$$
+F_2 = P_+ Q_+ + P_- Q_-
+$$
+
+<details class="callout-collapsible">
+<summary>Detail Perhitungan: Integrasi Langsung $F_2$</summary>
+
+1. **Integralkan $Q_i = \dfrac{\partial F_2}{\partial P_i}$ terhadap $P_+$ dan $P_-$:**
+   Karena $Q_+$ dan $Q_-$ hanya bergantung pada $q_1, q_2$ (dianggap konstan saat diturunkan terhadap $P$):
+   $$
+   \begin{aligned}
+   \frac{\partial F_2}{\partial P_+} &= Q_+(q_1, q_2) \implies F_2 = P_+ Q_+ + C_1(q_1, q_2, P_-) \\[6pt]
+   \frac{\partial F_2}{\partial P_-} &= Q_-(q_1, q_2) \implies F_2 = P_+ Q_+ + P_- Q_- + g(q_1, q_2)
+   \end{aligned}
+   $$
+
+2. **Mengapa memilih $g(q_1, q_2) = 0$?**
+   Jika $g(q_1, q_2)$ tidak nol, maka saat mencari $p_i = \dfrac{\partial F_2}{\partial q_i}$ akan muncul suku tambahan $\dfrac{\partial g}{\partial q_i}$:
+   $$p_i = P_+ \frac{\partial Q_+}{\partial q_i} + P_- \frac{\partial Q_-}{\partial q_i} + \frac{\partial g}{\partial q_i}$$
+   Suku tambahan ini akan memunculkan perkalian campuran $P$ dan $q$ di energi kinetik $T = \frac{p_1^2 + p_2^2}{2m}$. Dengan memilih $g(q_1, q_2) = 0$, kita langsung memperoleh $F_2 = P_+ Q_+ + P_- Q_-$.
+
+</details>
+
+---
+
+## Penurunan Momentum $p_1, p_2$ dari $F_2$
+
+Substitusikan $Q_+ = q_1 + q_2$ dan $Q_- = q_1 - q_2$ ke bentuk umum $F_2 = P_+ Q_+ + P_- Q_-$ agar murni menjadi fungsi $(q_1, q_2, P_+, P_-)$:
+
+$$
+F_2(q_1, q_2, P_+, P_-) = P_+(q_1 + q_2) + P_-(q_1 - q_2)
+$$
+
+Dari aturan $p_i = \dfrac{\partial F_2}{\partial q_i}$, kita turunkan satu per satu:
+
+$$
+\begin{aligned}
+p_1 &= \frac{\partial F_2}{\partial q_1} = P_+ + P_- \\[8pt]
+p_2 &= \frac{\partial F_2}{\partial q_2} = P_+ - P_-
+\end{aligned}
+$$
+
+---
+
+## Dekoupling Energi Kinetik $T$
+
+Substitusikan $p_1, p_2$ ke energi kinetik $T = \dfrac{p_1^2 + p_2^2}{2m}$:
+
+$$
+T = \frac{(P_+ + P_-)^2 + (P_+ - P_-)^2}{2m}
+$$
+
+Dengan identitas aljabar $(P_+ + P_-)^2 + (P_+ - P_-)^2 = 2(P_+^2 + P_-^2)$, suku silang $P_+ P_-$ langsung saling meniadakan:
+
+$$
+T = \frac{P_+^2}{m} + \frac{P_-^2}{m}
+$$
+
+<details class="callout-collapsible">
+<summary>Detail Perhitungan: Ekspansi & Eliminasi Suku Silang $P_+ P_-$ pada $T$</summary>
+
+Substitusikan $p_1 = P_+ + P_-$ dan $p_2 = P_+ - P_-$ ke dalam $T$:
+
+$$
+\begin{aligned}
+T &= \frac{(P_+ + P_-)^2 + (P_+ - P_-)^2}{2m} \\[8pt]
+  &= \frac{(P_+^2 + 2P_+ P_- + P_-^2) + (P_+^2 - 2P_+ P_- + P_-^2)}{2m} \\[8pt]
+  &= \frac{2(P_+^2 + P_-^2)}{2m} = \frac{P_+^2}{m} + \frac{P_-^2}{m}
+\end{aligned}
+$$
+
+</details>
+
+---
+
+## Uji Keabsahan Kanonik (*Poisson Bracket*)
+
+Dari hasil transformasi dan kebalikannya untuk momentum, hubungan koordinat dan momentum barunya adalah:
+
+$$
+\begin{aligned}
+Q_+ &= q_1 + q_2, \qquad & Q_- &= q_1 - q_2 \\[6pt]
+P_+ &= \frac{p_1 + p_2}{2}, \qquad & P_- &= \frac{p_1 - p_2}{2}
+\end{aligned}
+$$
+
+Menggunakan definisi $[Q_i, P_j]_{q, p} = \dfrac{\partial Q_i}{\partial q_1}\dfrac{\partial P_j}{\partial p_1} + \dfrac{\partial Q_i}{\partial q_2}\dfrac{\partial P_j}{\partial p_2}$, diperoleh hasil 4 pengujian:
+
+* $[Q_+, P_+] = 1$ dan $[Q_-, P_-] = 1$
+* $[Q_+, P_-] = 0$ dan $[Q_-, P_+] = 0$
+
+Semua syarat *Poisson bracket* $[Q_i, P_j] = \delta_{ij}$ terpenuhi $\implies$ **transformasi sah kanonik**.
+
+<details class="callout-collapsible">
+<summary>Detail Penurunan: 4 Pengujian Poisson Bracket $[Q_i, P_j]_{q, p}$</summary>
+
+**Langkah 1 — Hitung seluruh turunan parsial:**
+
+$$
+\begin{aligned}
+\frac{\partial Q_+}{\partial q_1} &= 1, & \frac{\partial Q_+}{\partial q_2} &= 1, & \frac{\partial Q_-}{\partial q_1} &= 1, & \frac{\partial Q_-}{\partial q_2} &= -1 \\[6pt]
+\frac{\partial P_+}{\partial p_1} &= \frac{1}{2}, & \frac{\partial P_+}{\partial p_2} &= \frac{1}{2}, & \frac{\partial P_-}{\partial p_1} &= \frac{1}{2}, & \frac{\partial P_-}{\partial p_2} &= -\frac{1}{2}
+\end{aligned}
+$$
+
+**Langkah 2 — Substitusikan ke masing-masing dari 4 pengujian:**
+
+1. **Uji $[Q_+, P_+]$:**
+   $$
+   [Q_+, P_+] = (1)\left(\frac{1}{2}\right) + (1)\left(\frac{1}{2}\right) = 1
+   $$
+
+2. **Uji $[Q_-, P_-]$:**
+   $$
+   [Q_-, P_-] = (1)\left(\frac{1}{2}\right) + (-1)\left(-\frac{1}{2}\right) = 1
+   $$
+
+3. **Uji $[Q_+, P_-]$:**
+   $$
+   [Q_+, P_-] = (1)\left(\frac{1}{2}\right) + (1)\left(-\frac{1}{2}\right) = 0
+   $$
+
+4. **Uji $[Q_-, P_+]$:**
+   $$
+   [Q_-, P_+] = (1)\left(\frac{1}{2}\right) + (-1)\left(\frac{1}{2}\right) = 0
+   $$
+
+</details>
+
+---
+
+## Dekoupling Energi Potensial $V$
+
+Substitusikan identitas $q_1^2 + q_2^2 = \dfrac{1}{2}(Q_+^2 + Q_-^2)$ dan $(q_1 - q_2)^2 = Q_-^2$ langsung ke energi potensial:
+
+$$
+V = \frac{1}{2}k_0(q_1^2 + q_2^2) + \frac{1}{2}k(q_1 - q_2)^2
+$$
+
+Diperoleh energi potensial yang terpisah murni tanpa suku silang $Q_+ Q_-$:
+
+$$
+V = \frac{1}{4}k_0 Q_+^2 + \frac{1}{4}(k_0 + 2k) Q_-^2
+$$
+
+<details class="callout-collapsible">
+<summary>Detail Perhitungan: Penyederhanaan Potensial $V(Q_+, Q_-)$</summary>
+
+Substitusikan kedua bentuk kuadrat ke dalam $V$:
+
+$$
+\begin{aligned}
+V &= \frac{1}{2}k_0\left[\frac{1}{2}(Q_+^2 + Q_-^2)\right] + \frac{1}{2}k Q_-^2 \\[6pt]
+  &= \frac{1}{4}k_0 Q_+^2 + \frac{1}{4}k_0 Q_-^2 + \frac{1}{2}k Q_-^2 \\[6pt]
+  &= \frac{1}{4}k_0 Q_+^2 + \frac{1}{4}(k_0 + 2k) Q_-^2
+\end{aligned}
+$$
+
+</details>
+
+---
+
+## Hamiltonian Akhir $K$ & Frekuensi Normal
+
+Karena $F_2$ tak bergantung waktu ($\frac{\partial F_2}{\partial t} = 0$), Hamiltonian barunya adalah $K = T + V$:
+
+$$
+K(Q_+, Q_-, P_+, P_-) = \left(\frac{P_+^2}{m} + \frac{1}{4}k_0 Q_+^2\right) + \left(\frac{P_-^2}{m} + \frac{1}{4}(k_0 + 2k)Q_-^2\right)
+$$
+
+Dari persamaan Hamilton $\dot{Q}_\pm = \dfrac{\partial K}{\partial P_\pm} = \dfrac{2}{m}P_\pm$ dan $\dot{P}_\pm = -\dfrac{\partial K}{\partial Q_\pm}$, diperoleh dua osilator harmonik bebas:
+
+$$
+\ddot{Q}_+ + \Omega_+^2 Q_+ = 0, \qquad \ddot{Q}_- + \Omega_-^2 Q_- = 0
+$$
+
+dengan frekuensi normal kuadrat:
+
+$$
+\Omega_+^2 = \frac{k_0}{m} \quad \text{(mode sefase)}, \qquad \Omega_-^2 = \frac{k_0 + 2k}{m} \quad \text{(mode berlawanan fase)}
+$$
+
+---
+
+## Perbandingan Frekuensi dari Hamiltonian Asli $H$
+
+Definisikan $\alpha = \dfrac{k+k_0}{m}$ dan $\gamma = \dfrac{k}{m}$. Dari persamaan Hamilton pada $H$:
+
+$$
+\ddot{q}_1 = -\alpha q_1 + \gamma q_2, \qquad \ddot{q}_2 = \gamma q_1 - \alpha q_2
+$$
+
+Dengan ansatz harmonik $q_i(t) = A_i e^{i\omega t}$, diperoleh frekuensi eigen $\omega_{\pm}^2$:
+
+$$
+\omega_+^2 = \alpha - \gamma = \frac{k_0}{m} = \Omega_+^2, \qquad \omega_-^2 = \alpha + \gamma = \frac{k_0 + 2k}{m} = \Omega_-^2
+$$
+
+Didapatkan $\Omega_+^2$ dan $\Omega_-^2$ hasil transformasi kanonik sama persis dengan frekuensi eigen Hamiltonian asli $H$.
+
+<details class="callout-collapsible">
+<summary>Detail Perhitungan: Persamaan Karakteristik</summary>
+
+Substitusikan $q_i(t) = A_i e^{i\omega t}$ ($\ddot{q}_i = -\omega^2 q_i$) ke persamaan gerak:
+
+$$
+(\alpha - \omega^2)A_1 = \gamma A_2, \qquad (\alpha - \omega^2)A_2 = \gamma A_1
+$$
+
+Kalikan kedua persamaan dan coret $A_1 A_2 \neq 0$:
+
+$$
+\begin{aligned}
+(\alpha - \omega^2)^2 &= \gamma^2 \\[6pt]
+\alpha - \omega^2 &= \pm\gamma \\[6pt]
+\omega^2 &= \alpha \mp \gamma
+\end{aligned}
+$$
+
+Substitusikan $\alpha = \dfrac{k+k_0}{m}$ dan $\gamma = \dfrac{k}{m}$:
+
+$$
+\omega_+^2 = \frac{k+k_0}{m} - \frac{k}{m} = \frac{k_0}{m}, \qquad \omega_-^2 = \frac{k+k_0}{m} + \frac{k}{m} = \frac{k_0 + 2k}{m}
+$$
+
+</details>
+
+---
+
+## Cek Kasus Khusus & Interpretasi Fisis
+
+* **Limit Tanpa Kopling ($k = 0$):**
+  $$
+  \Omega_+^2 = \Omega_-^2 = \frac{k_0}{m}
+  $$
+  Kembali tepat menjadi dua osilator harmonik identik yang bebas dengan frekuensi sama.
+
+* **Makna Fisis Koordinat Normal ($Q_+, Q_-$):**
+  * **Mode $Q_+ = q_1 + q_2$ ($\Omega_+^2 = \frac{k_0}{m}$):** Kedua massa bergerak **sefase** ($q_1 = q_2$), sehingga pegas kopling $k$ tidak meregang maupun tertekan.
+  * **Mode $Q_- = q_1 - q_2$ ($\Omega_-^2 = \frac{k_0 + 2k}{m}$):** Kedua massa bergerak **berlawanan fase** ($q_1 = -q_2$), sehingga pegas kopling $k$ ikut memberikan gaya pemulih penuh.
