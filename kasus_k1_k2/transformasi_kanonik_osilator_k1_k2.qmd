@@ -66,26 +66,19 @@ Pada keempat tipe ($a = 1, 2, 3, 4$), berlaku $\bar{H} = H + \dfrac{\partial F_a
 
 ## Strategi Menghilangkan Suku Silang
 
-Dengan $k_1 = k_2 = k_0$, potensialnya dapat ditulis ulang dengan melengkapkan kuadrat:
+Untuk kasus $k_1 = k_2 = k_0$, energi potensial $V$ dapat ditulis ulang dengan melengkapkan kuadrat sehingga suku koplingnya terisolasi dalam bentuk $(q_1 - q_2)^2$:
 
 $$
 V(q_1, q_2) = \frac{1}{2}(k+k_0)(q_1^2 + q_2^2) - k q_1 q_2 = \frac{1}{2}k_0(q_1^2 + q_2^2) + \frac{1}{2}k(q_1 - q_2)^2
 $$
 
-Perhatikan sumber masalah di potensialnya: suku pengganggunya adalah $(q_1 - q_2)^2$. Alih-alih menghitung vektor eigen matriks $[V]$, langsung saja definisikan koordinat baru dari selisih dan jumlah posisinya:
+Agar menjadi **dua Hamiltonian independen** $K = K_+(Q_+, P_+) + K_-(Q_-, P_-)$, langkahnya adalah:
 
-$$
-Q_+ = q_1 + q_2, \qquad Q_- = q_1 - q_2
-$$
-
-Gunakan identitas aljabar biasa:
-
-$$
-(q_1 + q_2)^2 + (q_1 - q_2)^2 = 2(q_1^2 + q_2^2) \implies q_1^2 + q_2^2 = \frac{1}{2}(Q_+^2 + Q_-^2)
-$$
-
-Langsung terlihat bahwa $q_1^2 + q_2^2$ dan $(q_1 - q_2)^2 = Q_-^2$ sama-sama bebas suku silang! Selanjutnya, gunakan $F_2(q, P)$ untuk menurunkan $(p_1, p_2)$ terhadap $(P_+, P_-)$ agar energi kinetik $T$ juga bebas suku silang secara sah kanonik.
-
+1. **Definisi Koordinat Jumlah dan Selisih:** Alih-alih mencari vektor eigen matriks potensial $[V]$, definisikan koordinat baru:
+   $$Q_+ = q_1 + q_2, \qquad Q_- = q_1 - q_2$$
+2. **Eliminasi Suku Silang pada $V$:** Melalui identitas aljabar $(q_1 + q_2)^2 + (q_1 - q_2)^2 = 2(q_1^2 + q_2^2)$, diperoleh:
+   $$q_1^2 + q_2^2 = \frac{1}{2}(Q_+^2 + Q_-^2)$$
+   sehingga $q_1^2 + q_2^2$ maupun $(q_1 - q_2)^2 = Q_-^2$ sama-sama bebas dari suku silang $Q_+ Q_-$.
 ---
 
 ## Bentuk Umum $F_2$ pada Transformasi Titik

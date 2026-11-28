@@ -220,21 +220,17 @@ K(Q, P) &amp;= K_+(Q_+, P_+) \\
 </table>
 <p>Pada keempat tipe (<span class="math inline">\(a = 1, 2, 3, 4\)</span>), berlaku <span class="math inline">\(\bar{H} = H + \dfrac{\partial F_a}{\partial t}\)</span> (dan <span class="math inline">\(\bar{H} = H\)</span> jika tak bergantung waktu).</p>
 </section>
-<section id="strategi-menghilangkan-suku-silang" class="slide level2">
+<section id="strategi-menghilangkan-suku-silang" class="slide level2 scrollable">
 <h2>Strategi Menghilangkan Suku Silang</h2>
-<p>Dengan <span class="math inline">\(k_1 = k_2 = k_0\)</span>, potensialnya dapat ditulis ulang dengan melengkapkan kuadrat:</p>
+<p>Untuk kasus <span class="math inline">\(k_1 = k_2 = k_0\)</span>, energi potensial <span class="math inline">\(V\)</span> dapat ditulis ulang dengan melengkapkan kuadrat sehingga suku koplingnya terisolasi dalam bentuk <span class="math inline">\((q_1 - q_2)^2\)</span>:</p>
 <p><span class="math display">\[
 V(q_1, q_2) = \frac{1}{2}(k+k_0)(q_1^2 + q_2^2) - k q_1 q_2 = \frac{1}{2}k_0(q_1^2 + q_2^2) + \frac{1}{2}k(q_1 - q_2)^2
 \]</span></p>
-<p>Perhatikan sumber masalah di potensialnya: suku pengganggunya adalah <span class="math inline">\((q_1 - q_2)^2\)</span>. Alih-alih menghitung vektor eigen matriks <span class="math inline">\([V]\)</span>, langsung saja definisikan koordinat baru dari selisih dan jumlah posisinya:</p>
-<p><span class="math display">\[
-Q_+ = q_1 + q_2, \qquad Q_- = q_1 - q_2
-\]</span></p>
-<p>Gunakan identitas aljabar biasa:</p>
-<p><span class="math display">\[
-(q_1 + q_2)^2 + (q_1 - q_2)^2 = 2(q_1^2 + q_2^2) \implies q_1^2 + q_2^2 = \frac{1}{2}(Q_+^2 + Q_-^2)
-\]</span></p>
-<p>Langsung terlihat bahwa <span class="math inline">\(q_1^2 + q_2^2\)</span> dan <span class="math inline">\((q_1 - q_2)^2 = Q_-^2\)</span> sama-sama bebas suku silang! Selanjutnya, gunakan <span class="math inline">\(F_2(q, P)\)</span> untuk menurunkan <span class="math inline">\((p_1, p_2)\)</span> terhadap <span class="math inline">\((P_+, P_-)\)</span> agar energi kinetik <span class="math inline">\(T\)</span> juga bebas suku silang secara sah kanonik.</p>
+<p>Agar menjadi <strong>dua Hamiltonian independen</strong> <span class="math inline">\(K = K_+(Q_+, P_+) + K_-(Q_-, P_-)\)</span>, langkahnya adalah:</p>
+<ol type="1">
+<li><strong>Definisi Koordinat Jumlah dan Selisih:</strong> Alih-alih mencari vektor eigen matriks potensial <span class="math inline">\([V]\)</span>, definisikan koordinat baru: <span class="math display">\[Q_+ = q_1 + q_2, \qquad Q_- = q_1 - q_2\]</span></li>
+<li><strong>Eliminasi Suku Silang pada <span class="math inline">\(V\)</span>:</strong> Melalui identitas aljabar <span class="math inline">\((q_1 + q_2)^2 + (q_1 - q_2)^2 = 2(q_1^2 + q_2^2)\)</span>, diperoleh: <span class="math display">\[q_1^2 + q_2^2 = \frac{1}{2}(Q_+^2 + Q_-^2)\]</span> sehingga <span class="math inline">\(q_1^2 + q_2^2\)</span> maupun <span class="math inline">\((q_1 - q_2)^2 = Q_-^2\)</span> sama-sama bebas dari suku silang <span class="math inline">\(Q_+ Q_-\)</span>. —</li>
+</ol>
 </section>
 <section id="bentuk-umum-f_2-pada-transformasi-titik" class="slide level2 scrollable">
 <h2>Bentuk Umum <span class="math inline">\(F_2\)</span> pada Transformasi Titik</h2>
