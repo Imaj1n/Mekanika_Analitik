@@ -10,7 +10,7 @@
   <meta name="generator" content="quarto-1.9.37">
 
   <meta name="author" content="Kelompok 1">
-  <title>Transformasi Kanonik &amp; Dekoupling Osilator Tergandeng (k_1 = k_2)</title>
+  <title>Transformasi Kanonik &amp; Dekoupling Osilator Tergandeng</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -131,7 +131,7 @@
     <div class="slides">
 
 <section id="title-slide" class="quarto-title-block center">
-  <h1 class="title">Transformasi Kanonik &amp; Dekoupling Osilator Tergandeng (<span class="math inline">\(k_1 = k_2\)</span>)</h1>
+  <h1 class="title">Transformasi Kanonik &amp; Dekoupling Osilator Tergandeng</h1>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
@@ -380,36 +380,75 @@ K(Q_+, Q_-, P_+, P_-) = \left(\frac{P_+^2}{m} + \frac{1}{4}k_0 Q_+^2\right) + \l
 \Omega_+^2 = \frac{k_0}{m} \quad \text{(mode sefase)}, \qquad \Omega_-^2 = \frac{k_0 + 2k}{m} \quad \text{(mode berlawanan fase)}
 \]</span></p>
 </section>
-<section id="perbandingan-frekuensi-dari-hamiltonian-asli-h" class="slide level2">
+<section id="perbandingan-frekuensi-dari-hamiltonian-asli-h" class="slide level2 scrollable">
 <h2>Perbandingan Frekuensi dari Hamiltonian Asli <span class="math inline">\(H\)</span></h2>
-<p>Definisikan <span class="math inline">\(\alpha = \dfrac{k+k_0}{m}\)</span> dan <span class="math inline">\(\gamma = \dfrac{k}{m}\)</span>. Dari persamaan Hamilton pada <span class="math inline">\(H\)</span>:</p>
+<ol type="1">
+<li><p><strong>Persamaan Hamilton pada <span class="math inline">\(H\)</span> asli:</strong> <span class="math display">\[
+\begin{aligned}
+\dot{q}_i &amp;= \frac{\partial H}{\partial p_i} = \frac{p_i}{m} \implies p_i = m\dot{q}_i \\[6pt]
+\dot{p}_1 &amp;= -\frac{\partial H}{\partial q_1} = -(k+k_0)q_1 + k q_2 \\[6pt]
+\dot{p}_2 &amp;= -\frac{\partial H}{\partial q_2} = k q_1 - (k+k_0)q_2
+\end{aligned}
+\]</span></p></li>
+<li><p><strong>Persamaan Gerak (<span class="math inline">\(\ddot{q}_i = \dot{p}_i / m\)</span>):</strong> Dengan <span class="math inline">\(\alpha = \dfrac{k+k_0}{m}\)</span> dan <span class="math inline">\(\gamma = \dfrac{k}{m}\)</span>: <span class="math display">\[
+\ddot{q}_1 = -\alpha q_1 + \gamma q_2, \qquad \ddot{q}_2 = \gamma q_1 - \alpha q_2
+\]</span></p></li>
+<li><p><strong>Ansatz Harmonik <span class="math inline">\(q_i(t) = A_i e^{i\omega t}\)</span>:</strong> Menghasilkan <span class="math inline">\((\alpha - \omega^2)^2 = \gamma^2\)</span>, sehingga frekuensi eigennya: <span class="math display">\[
+\omega_+^2 = \alpha - \gamma = \frac{k_0}{m} = \Omega_+^2, \qquad \omega_-^2 = \alpha + \gamma = \frac{k_0 + 2k}{m} = \Omega_-^2
+\]</span></p></li>
+</ol>
+<p>Didapatkan <span class="math inline">\(\Omega_+^2\)</span> dan <span class="math inline">\(\Omega_-^2\)</span> hasil transformasi kanonik sama persis dengan frekuensi osilasi dari Hamiltonian asli <span class="math inline">\(H\)</span>.</p>
+<details class="callout-collapsible">
+<summary>
+Detail Perhitungan Lengkap: Dari Hamiltonian <span class="math inline">\(H\)</span> hingga Frekuensi Eigen <span class="math inline">\(\omega_{\pm}^2\)</span>
+</summary>
+<p><strong>Langkah 1 — Turunkan persamaan gerak dari Hamiltonian asli <span class="math inline">\(H\)</span>:</strong></p>
+<p>Dari <span class="math inline">\(H = \dfrac{p_1^2 + p_2^2}{2m} + \dfrac{1}{2}(k+k_0)(q_1^2 + q_2^2) - k q_1 q_2\)</span>, hitung persamaan Hamilton:</p>
+<p><span class="math display">\[
+\begin{aligned}
+\dot{q}_1 &amp;= \frac{\partial H}{\partial p_1} = \frac{p_1}{m}, &amp; \dot{q}_2 &amp;= \frac{\partial H}{\partial p_2} = \frac{p_2}{m} \\[6pt]
+\dot{p}_1 &amp;= -\frac{\partial H}{\partial q_1} = -(k+k_0)q_1 + k q_2, &amp; \dot{p}_2 &amp;= -\frac{\partial H}{\partial q_2} = k q_1 - (k+k_0)q_2
+\end{aligned}
+\]</span></p>
+<p>Karena <span class="math inline">\(p_i = m\dot{q}_i\)</span>, maka <span class="math inline">\(\dot{p}_i = m\ddot{q}_i\)</span>:</p>
+<p><span class="math display">\[
+\begin{aligned}
+m\ddot{q}_1 &amp;= -(k+k_0)q_1 + k q_2 \implies \ddot{q}_1 = -\left(\frac{k+k_0}{m}\right)q_1 + \left(\frac{k}{m}\right)q_2 \\[6pt]
+m\ddot{q}_2 &amp;= k q_1 - (k+k_0)q_2 \implies \ddot{q}_2 = \left(\frac{k}{m}\right)q_1 - \left(\frac{k+k_0}{m}\right)q_2
+\end{aligned}
+\]</span></p>
+<p>Dengan mendefinisikan <span class="math inline">\(\alpha = \dfrac{k+k_0}{m}\)</span> dan <span class="math inline">\(\gamma = \dfrac{k}{m}\)</span>, diperoleh:</p>
 <p><span class="math display">\[
 \ddot{q}_1 = -\alpha q_1 + \gamma q_2, \qquad \ddot{q}_2 = \gamma q_1 - \alpha q_2
 \]</span></p>
-<p>Dengan ansatz harmonik <span class="math inline">\(q_i(t) = A_i e^{i\omega t}\)</span>, diperoleh frekuensi eigen <span class="math inline">\(\omega_{\pm}^2\)</span>:</p>
-<p><span class="math display">\[
-\omega_+^2 = \alpha - \gamma = \frac{k_0}{m} = \Omega_+^2, \qquad \omega_-^2 = \alpha + \gamma = \frac{k_0 + 2k}{m} = \Omega_-^2
-\]</span></p>
-<p>Didapatkan <span class="math inline">\(\Omega_+^2\)</span> dan <span class="math inline">\(\Omega_-^2\)</span> hasil transformasi kanonik sama persis dengan frekuensi eigen Hamiltonian asli <span class="math inline">\(H\)</span>.</p>
-<details class="callout-collapsible">
-<summary>
-Detail Perhitungan: Persamaan Karakteristik
-</summary>
-<p>Substitusikan <span class="math inline">\(q_i(t) = A_i e^{i\omega t}\)</span> (<span class="math inline">\(\ddot{q}_i = -\omega^2 q_i\)</span>) ke persamaan gerak:</p>
-<p><span class="math display">\[
-(\alpha - \omega^2)A_1 = \gamma A_2, \qquad (\alpha - \omega^2)A_2 = \gamma A_1
-\]</span></p>
-<p>Kalikan kedua persamaan dan coret <span class="math inline">\(A_1 A_2 \neq 0\)</span>:</p>
+<p><strong>Langkah 2 — Substitusi <em>ansatz</em> harmonik <span class="math inline">\(q_i(t) = A_i e^{i\omega t}\)</span>:</strong></p>
+<p>Turunkan terhadap waktu dua kali: <span class="math inline">\(\dot{q}_i = i\omega A_i e^{i\omega t}\)</span> dan <span class="math inline">\(\ddot{q}_i = -\omega^2 A_i e^{i\omega t}\)</span>. Substitusikan ke persamaan gerak lalu bagi kedua ruas dengan <span class="math inline">\(e^{i\omega t} \neq 0\)</span>:</p>
 <p><span class="math display">\[
 \begin{aligned}
-(\alpha - \omega^2)^2 &amp;= \gamma^2 \\[6pt]
-\alpha - \omega^2 &amp;= \pm\gamma \\[6pt]
-\omega^2 &amp;= \alpha \mp \gamma
+-\omega^2 A_1 &amp;= -\alpha A_1 + \gamma A_2 \implies (\alpha - \omega^2)A_1 - \gamma A_2 = 0 \\[6pt]
+-\omega^2 A_2 &amp;= \gamma A_1 - \alpha A_2 \implies -\gamma A_1 + (\alpha - \omega^2)A_2 = 0
 \end{aligned}
 \]</span></p>
-<p>Substitusikan <span class="math inline">\(\alpha = \dfrac{k+k_0}{m}\)</span> dan <span class="math inline">\(\gamma = \dfrac{k}{m}\)</span>:</p>
+<p>Dalam bentuk matriks:</p>
 <p><span class="math display">\[
-\omega_+^2 = \frac{k+k_0}{m} - \frac{k}{m} = \frac{k_0}{m}, \qquad \omega_-^2 = \frac{k+k_0}{m} + \frac{k}{m} = \frac{k_0 + 2k}{m}
+\begin{pmatrix} \alpha - \omega^2 &amp; -\gamma \\ -\gamma &amp; \alpha - \omega^2 \end{pmatrix} \begin{pmatrix} A_1 \\ A_2 \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix}
+\]</span></p>
+<p><strong>Langkah 3 — Persamaan karakteristik &amp; penyelesaian <span class="math inline">\(\omega^2\)</span>:</strong></p>
+<p>Agar solusi nontrivial (<span class="math inline">\(A_1, A_2\)</span> tidak keduanya nol), determinan matriks koefisien harus bernilai nol:</p>
+<p><span class="math display">\[
+\begin{aligned}
+\begin{vmatrix} \alpha - \omega^2 &amp; -\gamma \\ -\gamma &amp; \alpha - \omega^2 \end{vmatrix} &amp;= 0 \\[6pt]
+(\alpha - \omega^2)^2 - \gamma^2 &amp;= 0 \\[6pt]
+(\alpha - \omega^2)^2 &amp;= \gamma^2 \\[6pt]
+\alpha - \omega^2 &amp;= \pm\gamma \implies \omega^2 = \alpha \mp \gamma
+\end{aligned}
+\]</span></p>
+<p>Substitusikan kembali <span class="math inline">\(\alpha = \dfrac{k+k_0}{m}\)</span> dan <span class="math inline">\(\gamma = \dfrac{k}{m}\)</span>:</p>
+<p><span class="math display">\[
+\begin{aligned}
+\omega_+^2 &amp;= \alpha - \gamma = \frac{k+k_0}{m} - \frac{k}{m} = \frac{k_0}{m} \\[6pt]
+\omega_-^2 &amp;= \alpha + \gamma = \frac{k+k_0}{m} + \frac{k}{m} = \frac{k_0 + 2k}{m}
+\end{aligned}
 \]</span></p>
 </details>
 </section>

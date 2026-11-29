@@ -1,5 +1,5 @@
 ---
-title: "Transformasi Kanonik & Dekoupling Osilator Tergandeng ($k_1 = k_2$)"
+title: "Transformasi Kanonik & Dekoupling Osilator Tergandeng"
 author: "Kelompok 1"
 format:
   revealjs:
@@ -279,43 +279,93 @@ $$
 
 ## Perbandingan Frekuensi dari Hamiltonian Asli $H$
 
-Definisikan $\alpha = \dfrac{k+k_0}{m}$ dan $\gamma = \dfrac{k}{m}$. Dari persamaan Hamilton pada $H$:
+1. **Persamaan Hamilton pada $H$ asli:**
+   $$
+   \begin{aligned}
+   \dot{q}_i &= \frac{\partial H}{\partial p_i} = \frac{p_i}{m} \implies p_i = m\dot{q}_i \\[6pt]
+   \dot{p}_1 &= -\frac{\partial H}{\partial q_1} = -(k+k_0)q_1 + k q_2 \\[6pt]
+   \dot{p}_2 &= -\frac{\partial H}{\partial q_2} = k q_1 - (k+k_0)q_2
+   \end{aligned}
+   $$
+
+2. **Persamaan Gerak ($\ddot{q}_i = \dot{p}_i / m$):** Dengan $\alpha = \dfrac{k+k_0}{m}$ dan $\gamma = \dfrac{k}{m}$:
+   $$
+   \ddot{q}_1 = -\alpha q_1 + \gamma q_2, \qquad \ddot{q}_2 = \gamma q_1 - \alpha q_2
+   $$
+
+3. **Ansatz Harmonik $q_i(t) = A_i e^{i\omega t}$:** Menghasilkan $(\alpha - \omega^2)^2 = \gamma^2$, sehingga frekuensi eigennya:
+   $$
+   \omega_+^2 = \alpha - \gamma = \frac{k_0}{m} = \Omega_+^2, \qquad \omega_-^2 = \alpha + \gamma = \frac{k_0 + 2k}{m} = \Omega_-^2
+   $$
+
+Didapatkan $\Omega_+^2$ dan $\Omega_-^2$ hasil transformasi kanonik sama persis dengan frekuensi osilasi dari Hamiltonian asli $H$.
+
+<details class="callout-collapsible">
+<summary>Detail Perhitungan Lengkap: Dari Hamiltonian $H$ hingga Frekuensi Eigen $\omega_{\pm}^2$</summary>
+
+**Langkah 1 — Turunkan persamaan gerak dari Hamiltonian asli $H$:**
+
+Dari $H = \dfrac{p_1^2 + p_2^2}{2m} + \dfrac{1}{2}(k+k_0)(q_1^2 + q_2^2) - k q_1 q_2$, hitung persamaan Hamilton:
+
+$$
+\begin{aligned}
+\dot{q}_1 &= \frac{\partial H}{\partial p_1} = \frac{p_1}{m}, & \dot{q}_2 &= \frac{\partial H}{\partial p_2} = \frac{p_2}{m} \\[6pt]
+\dot{p}_1 &= -\frac{\partial H}{\partial q_1} = -(k+k_0)q_1 + k q_2, & \dot{p}_2 &= -\frac{\partial H}{\partial q_2} = k q_1 - (k+k_0)q_2
+\end{aligned}
+$$
+
+Karena $p_i = m\dot{q}_i$, maka $\dot{p}_i = m\ddot{q}_i$:
+
+$$
+\begin{aligned}
+m\ddot{q}_1 &= -(k+k_0)q_1 + k q_2 \implies \ddot{q}_1 = -\left(\frac{k+k_0}{m}\right)q_1 + \left(\frac{k}{m}\right)q_2 \\[6pt]
+m\ddot{q}_2 &= k q_1 - (k+k_0)q_2 \implies \ddot{q}_2 = \left(\frac{k}{m}\right)q_1 - \left(\frac{k+k_0}{m}\right)q_2
+\end{aligned}
+$$
+
+Dengan mendefinisikan $\alpha = \dfrac{k+k_0}{m}$ dan $\gamma = \dfrac{k}{m}$, diperoleh:
 
 $$
 \ddot{q}_1 = -\alpha q_1 + \gamma q_2, \qquad \ddot{q}_2 = \gamma q_1 - \alpha q_2
 $$
 
-Dengan ansatz harmonik $q_i(t) = A_i e^{i\omega t}$, diperoleh frekuensi eigen $\omega_{\pm}^2$:
+**Langkah 2 — Substitusi *ansatz* harmonik $q_i(t) = A_i e^{i\omega t}$:**
 
-$$
-\omega_+^2 = \alpha - \gamma = \frac{k_0}{m} = \Omega_+^2, \qquad \omega_-^2 = \alpha + \gamma = \frac{k_0 + 2k}{m} = \Omega_-^2
-$$
-
-Didapatkan $\Omega_+^2$ dan $\Omega_-^2$ hasil transformasi kanonik sama persis dengan frekuensi eigen Hamiltonian asli $H$.
-
-<details class="callout-collapsible">
-<summary>Detail Perhitungan: Persamaan Karakteristik</summary>
-
-Substitusikan $q_i(t) = A_i e^{i\omega t}$ ($\ddot{q}_i = -\omega^2 q_i$) ke persamaan gerak:
-
-$$
-(\alpha - \omega^2)A_1 = \gamma A_2, \qquad (\alpha - \omega^2)A_2 = \gamma A_1
-$$
-
-Kalikan kedua persamaan dan coret $A_1 A_2 \neq 0$:
+Turunkan terhadap waktu dua kali: $\dot{q}_i = i\omega A_i e^{i\omega t}$ dan $\ddot{q}_i = -\omega^2 A_i e^{i\omega t}$. Substitusikan ke persamaan gerak lalu bagi kedua ruas dengan $e^{i\omega t} \neq 0$:
 
 $$
 \begin{aligned}
-(\alpha - \omega^2)^2 &= \gamma^2 \\[6pt]
-\alpha - \omega^2 &= \pm\gamma \\[6pt]
-\omega^2 &= \alpha \mp \gamma
+-\omega^2 A_1 &= -\alpha A_1 + \gamma A_2 \implies (\alpha - \omega^2)A_1 - \gamma A_2 = 0 \\[6pt]
+-\omega^2 A_2 &= \gamma A_1 - \alpha A_2 \implies -\gamma A_1 + (\alpha - \omega^2)A_2 = 0
 \end{aligned}
 $$
 
-Substitusikan $\alpha = \dfrac{k+k_0}{m}$ dan $\gamma = \dfrac{k}{m}$:
+Dalam bentuk matriks:
 
 $$
-\omega_+^2 = \frac{k+k_0}{m} - \frac{k}{m} = \frac{k_0}{m}, \qquad \omega_-^2 = \frac{k+k_0}{m} + \frac{k}{m} = \frac{k_0 + 2k}{m}
+\begin{pmatrix} \alpha - \omega^2 & -\gamma \\ -\gamma & \alpha - \omega^2 \end{pmatrix} \begin{pmatrix} A_1 \\ A_2 \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix}
+$$
+
+**Langkah 3 — Persamaan karakteristik & penyelesaian $\omega^2$:**
+
+Agar solusi nontrivial ($A_1, A_2$ tidak keduanya nol), determinan matriks koefisien harus bernilai nol:
+
+$$
+\begin{aligned}
+\begin{vmatrix} \alpha - \omega^2 & -\gamma \\ -\gamma & \alpha - \omega^2 \end{vmatrix} &= 0 \\[6pt]
+(\alpha - \omega^2)^2 - \gamma^2 &= 0 \\[6pt]
+(\alpha - \omega^2)^2 &= \gamma^2 \\[6pt]
+\alpha - \omega^2 &= \pm\gamma \implies \omega^2 = \alpha \mp \gamma
+\end{aligned}
+$$
+
+Substitusikan kembali $\alpha = \dfrac{k+k_0}{m}$ dan $\gamma = \dfrac{k}{m}$:
+
+$$
+\begin{aligned}
+\omega_+^2 &= \alpha - \gamma = \frac{k+k_0}{m} - \frac{k}{m} = \frac{k_0}{m} \\[6pt]
+\omega_-^2 &= \alpha + \gamma = \frac{k+k_0}{m} + \frac{k}{m} = \frac{k_0 + 2k}{m}
+\end{aligned}
 $$
 
 </details>
