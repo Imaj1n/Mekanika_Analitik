@@ -160,15 +160,15 @@ H &amp;= \frac{p_1^2 + p_2^2}{2m} \\
 <li>Gerak <span class="math inline">\(q_1\)</span> dan <span class="math inline">\(q_2\)</span> saling bergantung.</li>
 </ul>
 </div><div class="column" style="width:50%;">
-<p><strong>Target Hamiltonian Akhir (<span class="math inline">\(K\)</span>)</strong></p>
+<p><strong>Target Hamiltonian Akhir (<span class="math inline">\(H'\)</span>)</strong></p>
 <p><span class="math display">\[
 \begin{aligned}
-K(Q, P) &amp;= K_+(Q_+, P_+) \\
-        &amp;\quad + K_-(Q_-, P_-)
+H'(Q, P) &amp;= H'_+(Q_+, P_+) \\
+         &amp;\quad + H'_-(Q_-, P_-)
 \end{aligned}
 \]</span></p>
 <ul>
-<li>Terpisah menjadi jumlah dua Hamiltonian osilator 1D independen (<span class="math inline">\(K_+\)</span> dan <span class="math inline">\(K_-\)</span>).</li>
+<li>Terpisah menjadi jumlah dua Hamiltonian osilator 1D independen (<span class="math inline">\(H'_+\)</span> dan <span class="math inline">\(H'_-\)</span>).</li>
 <li>Tidak ada suku silang <span class="math inline">\(P_+ P_-\)</span> maupun <span class="math inline">\(Q_+ Q_-\)</span>.</li>
 </ul>
 </div></div>
@@ -226,7 +226,7 @@ K(Q, P) &amp;= K_+(Q_+, P_+) \\
 <p><span class="math display">\[
 V(q_1, q_2) = \frac{1}{2}(k+k_0)(q_1^2 + q_2^2) - k q_1 q_2 = \frac{1}{2}k_0(q_1^2 + q_2^2) + \frac{1}{2}k(q_1 - q_2)^2
 \]</span></p>
-<p>Agar menjadi <strong>dua Hamiltonian independen</strong> <span class="math inline">\(K = K_+(Q_+, P_+) + K_-(Q_-, P_-)\)</span>, langkahnya adalah:</p>
+<p>Agar menjadi <strong>dua Hamiltonian independen</strong> <span class="math inline">\(H' = H'_+(Q_+, P_+) + H'_-(Q_-, P_-)\)</span>, langkahnya adalah:</p>
 <ol type="1">
 <li><strong>Definisi Koordinat Jumlah dan Selisih:</strong> Alih-alih mencari vektor eigen matriks potensial <span class="math inline">\([V]\)</span>, definisikan koordinat baru: <span class="math display">\[Q_+ = q_1 + q_2, \qquad Q_- = q_1 - q_2\]</span></li>
 <li><strong>Eliminasi Suku Silang pada <span class="math inline">\(V\)</span>:</strong> Melalui identitas aljabar <span class="math inline">\((q_1 + q_2)^2 + (q_1 - q_2)^2 = 2(q_1^2 + q_2^2)\)</span>, diperoleh: <span class="math display">\[q_1^2 + q_2^2 = \frac{1}{2}(Q_+^2 + Q_-^2)\]</span> sehingga <span class="math inline">\(q_1^2 + q_2^2\)</span> maupun <span class="math inline">\((q_1 - q_2)^2 = Q_-^2\)</span> sama-sama bebas dari suku silang <span class="math inline">\(Q_+ Q_-\)</span>. —</li>
@@ -307,15 +307,15 @@ Q_+ &amp;= q_1 + q_2, \qquad &amp; Q_- &amp;= q_1 - q_2 \\[6pt]
 P_+ &amp;= \frac{p_1 + p_2}{2}, \qquad &amp; P_- &amp;= \frac{p_1 - p_2}{2}
 \end{aligned}
 \]</span></p>
-<p>Menggunakan definisi <span class="math inline">\([Q_i, P_j]_{q, p} = \dfrac{\partial Q_i}{\partial q_1}\dfrac{\partial P_j}{\partial p_1} + \dfrac{\partial Q_i}{\partial q_2}\dfrac{\partial P_j}{\partial p_2}\)</span>, diperoleh hasil 4 pengujian:</p>
+<p>Menggunakan definisi <span class="math inline">\(\{Q_i, P_j\}_{q, p} = \dfrac{\partial Q_i}{\partial q_1}\dfrac{\partial P_j}{\partial p_1} + \dfrac{\partial Q_i}{\partial q_2}\dfrac{\partial P_j}{\partial p_2}\)</span>, diperoleh hasil 4 pengujian:</p>
 <ul>
-<li><span class="math inline">\([Q_+, P_+] = 1\)</span> dan <span class="math inline">\([Q_-, P_-] = 1\)</span></li>
-<li><span class="math inline">\([Q_+, P_-] = 0\)</span> dan <span class="math inline">\([Q_-, P_+] = 0\)</span></li>
+<li><span class="math inline">\(\{Q_+, P_+\} = 1\)</span> dan <span class="math inline">\(\{Q_-, P_-\} = 1\)</span></li>
+<li><span class="math inline">\(\{Q_+, P_-\} = 0\)</span> dan <span class="math inline">\(\{Q_-, P_+\} = 0\)</span></li>
 </ul>
-<p>Semua syarat <em>Poisson bracket</em> <span class="math inline">\([Q_i, P_j] = \delta_{ij}\)</span> terpenuhi <span class="math inline">\(\implies\)</span> <strong>transformasi sah kanonik</strong>.</p>
+<p>Semua syarat <em>Poisson bracket</em> <span class="math inline">\(\{Q_i, P_j\} = \delta_{ij}\)</span> terpenuhi <span class="math inline">\(\implies\)</span> <strong>transformasi sah kanonik</strong>.</p>
 <details class="callout-collapsible">
 <summary>
-Detail Penurunan: 4 Pengujian Poisson Bracket <span class="math inline">\([Q_i, P_j]_{q, p}\)</span>
+Detail Penurunan: 4 Pengujian Poisson Bracket <span class="math inline">\(\{Q_i, P_j\}_{q, p}\)</span>
 </summary>
 <p><strong>Langkah 1 — Hitung seluruh turunan parsial:</strong></p>
 <p><span class="math display">\[
@@ -326,17 +326,17 @@ Detail Penurunan: 4 Pengujian Poisson Bracket <span class="math inline">\([Q_i, 
 \]</span></p>
 <p><strong>Langkah 2 — Substitusikan ke masing-masing dari 4 pengujian:</strong></p>
 <ol type="1">
-<li><p><strong>Uji <span class="math inline">\([Q_+, P_+]\)</span>:</strong> <span class="math display">\[
-[Q_+, P_+] = (1)\left(\frac{1}{2}\right) + (1)\left(\frac{1}{2}\right) = 1
+<li><p><strong>Uji <span class="math inline">\(\{Q_+, P_+\}\)</span>:</strong> <span class="math display">\[
+\{Q_+, P_+\} = (1)\left(\frac{1}{2}\right) + (1)\left(\frac{1}{2}\right) = 1
 \]</span></p></li>
-<li><p><strong>Uji <span class="math inline">\([Q_-, P_-]\)</span>:</strong> <span class="math display">\[
-[Q_-, P_-] = (1)\left(\frac{1}{2}\right) + (-1)\left(-\frac{1}{2}\right) = 1
+<li><p><strong>Uji <span class="math inline">\(\{Q_-, P_-\}\)</span>:</strong> <span class="math display">\[
+\{Q_-, P_-\} = (1)\left(\frac{1}{2}\right) + (-1)\left(-\frac{1}{2}\right) = 1
 \]</span></p></li>
-<li><p><strong>Uji <span class="math inline">\([Q_+, P_-]\)</span>:</strong> <span class="math display">\[
-[Q_+, P_-] = (1)\left(\frac{1}{2}\right) + (1)\left(-\frac{1}{2}\right) = 0
+<li><p><strong>Uji <span class="math inline">\(\{Q_+, P_-\}\)</span>:</strong> <span class="math display">\[
+\{Q_+, P_-\} = (1)\left(\frac{1}{2}\right) + (1)\left(-\frac{1}{2}\right) = 0
 \]</span></p></li>
-<li><p><strong>Uji <span class="math inline">\([Q_-, P_+]\)</span>:</strong> <span class="math display">\[
-[Q_-, P_+] = (1)\left(\frac{1}{2}\right) + (-1)\left(\frac{1}{2}\right) = 0
+<li><p><strong>Uji <span class="math inline">\(\{Q_-, P_+\}\)</span>:</strong> <span class="math display">\[
+\{Q_-, P_+\} = (1)\left(\frac{1}{2}\right) + (-1)\left(\frac{1}{2}\right) = 0
 \]</span></p></li>
 </ol>
 </details>
@@ -365,13 +365,13 @@ V &amp;= \frac{1}{2}k_0\left[\frac{1}{2}(Q_+^2 + Q_-^2)\right] + \frac{1}{2}k Q_
 \]</span></p>
 </details>
 </section>
-<section id="hamiltonian-akhir-k-frekuensi-normal" class="slide level2">
-<h2>Hamiltonian Akhir <span class="math inline">\(K\)</span> &amp; Frekuensi Normal</h2>
-<p>Karena <span class="math inline">\(F_2\)</span> tak bergantung waktu (<span class="math inline">\(\frac{\partial F_2}{\partial t} = 0\)</span>), Hamiltonian barunya adalah <span class="math inline">\(K = T + V\)</span>:</p>
+<section id="hamiltonian-akhir-h-frekuensi-normal" class="slide level2">
+<h2>Hamiltonian Akhir <span class="math inline">\(H'\)</span> &amp; Frekuensi Normal</h2>
+<p>Karena <span class="math inline">\(F_2\)</span> tak bergantung waktu (<span class="math inline">\(\frac{\partial F_2}{\partial t} = 0\)</span>), Hamiltonian barunya adalah <span class="math inline">\(H' = T + V\)</span>:</p>
 <p><span class="math display">\[
-K(Q_+, Q_-, P_+, P_-) = \left(\frac{P_+^2}{m} + \frac{1}{4}k_0 Q_+^2\right) + \left(\frac{P_-^2}{m} + \frac{1}{4}(k_0 + 2k)Q_-^2\right)
+H'(Q_+, Q_-, P_+, P_-) = \left(\frac{P_+^2}{m} + \frac{1}{4}k_0 Q_+^2\right) + \left(\frac{P_-^2}{m} + \frac{1}{4}(k_0 + 2k)Q_-^2\right)
 \]</span></p>
-<p>Dari persamaan Hamilton <span class="math inline">\(\dot{Q}_\pm = \dfrac{\partial K}{\partial P_\pm} = \dfrac{2}{m}P_\pm\)</span> dan <span class="math inline">\(\dot{P}_\pm = -\dfrac{\partial K}{\partial Q_\pm}\)</span>, diperoleh dua osilator harmonik bebas:</p>
+<p>Dari persamaan Hamilton <span class="math inline">\(\dot{Q}_\pm = \dfrac{\partial H'}{\partial P_\pm} = \dfrac{2}{m}P_\pm\)</span> dan <span class="math inline">\(\dot{P}_\pm = -\dfrac{\partial H'}{\partial Q_\pm}\)</span>, diperoleh dua osilator harmonik bebas:</p>
 <p><span class="math display">\[
 \ddot{Q}_+ + \Omega_+^2 Q_+ = 0, \qquad \ddot{Q}_- + \Omega_-^2 Q_- = 0
 \]</span></p>

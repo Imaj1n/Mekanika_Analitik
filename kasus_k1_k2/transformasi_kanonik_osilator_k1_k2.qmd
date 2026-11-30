@@ -33,16 +33,16 @@ $$
 :::
 
 ::: {.column width="50%"}
-**Target Hamiltonian Akhir ($K$)**
+**Target Hamiltonian Akhir ($H'$)**
 
 $$
 \begin{aligned}
-K(Q, P) &= K_+(Q_+, P_+) \\
-        &\quad + K_-(Q_-, P_-)
+H'(Q, P) &= H'_+(Q_+, P_+) \\
+         &\quad + H'_-(Q_-, P_-)
 \end{aligned}
 $$
 
-* Terpisah menjadi jumlah dua Hamiltonian osilator 1D independen ($K_+$ dan $K_-$).
+* Terpisah menjadi jumlah dua Hamiltonian osilator 1D independen ($H'_+$ dan $H'_-$).
 * Tidak ada suku silang $P_+ P_-$ maupun $Q_+ Q_-$.
 :::
 :::
@@ -72,7 +72,7 @@ $$
 V(q_1, q_2) = \frac{1}{2}(k+k_0)(q_1^2 + q_2^2) - k q_1 q_2 = \frac{1}{2}k_0(q_1^2 + q_2^2) + \frac{1}{2}k(q_1 - q_2)^2
 $$
 
-Agar menjadi **dua Hamiltonian independen** $K = K_+(Q_+, P_+) + K_-(Q_-, P_-)$, langkahnya adalah:
+Agar menjadi **dua Hamiltonian independen** $H' = H'_+(Q_+, P_+) + H'_-(Q_-, P_-)$, langkahnya adalah:
 
 1. **Definisi Koordinat Jumlah dan Selisih:** Alih-alih mencari vektor eigen matriks potensial $[V]$, definisikan koordinat baru:
    $$Q_+ = q_1 + q_2, \qquad Q_- = q_1 - q_2$$
@@ -179,15 +179,15 @@ P_+ &= \frac{p_1 + p_2}{2}, \qquad & P_- &= \frac{p_1 - p_2}{2}
 \end{aligned}
 $$
 
-Menggunakan definisi $[Q_i, P_j]_{q, p} = \dfrac{\partial Q_i}{\partial q_1}\dfrac{\partial P_j}{\partial p_1} + \dfrac{\partial Q_i}{\partial q_2}\dfrac{\partial P_j}{\partial p_2}$, diperoleh hasil 4 pengujian:
+Menggunakan definisi $\{Q_i, P_j\}_{q, p} = \dfrac{\partial Q_i}{\partial q_1}\dfrac{\partial P_j}{\partial p_1} + \dfrac{\partial Q_i}{\partial q_2}\dfrac{\partial P_j}{\partial p_2}$, diperoleh hasil 4 pengujian:
 
-* $[Q_+, P_+] = 1$ dan $[Q_-, P_-] = 1$
-* $[Q_+, P_-] = 0$ dan $[Q_-, P_+] = 0$
+* $\{Q_+, P_+\} = 1$ dan $\{Q_-, P_-\} = 1$
+* $\{Q_+, P_-\} = 0$ dan $\{Q_-, P_+\} = 0$
 
-Semua syarat *Poisson bracket* $[Q_i, P_j] = \delta_{ij}$ terpenuhi $\implies$ **transformasi sah kanonik**.
+Semua syarat *Poisson bracket* $\{Q_i, P_j\} = \delta_{ij}$ terpenuhi $\implies$ **transformasi sah kanonik**.
 
 <details class="callout-collapsible">
-<summary>Detail Penurunan: 4 Pengujian Poisson Bracket $[Q_i, P_j]_{q, p}$</summary>
+<summary>Detail Penurunan: 4 Pengujian Poisson Bracket $\{Q_i, P_j\}_{q, p}$</summary>
 
 **Langkah 1 — Hitung seluruh turunan parsial:**
 
@@ -200,24 +200,24 @@ $$
 
 **Langkah 2 — Substitusikan ke masing-masing dari 4 pengujian:**
 
-1. **Uji $[Q_+, P_+]$:**
+1. **Uji $\{Q_+, P_+\}$:**
    $$
-   [Q_+, P_+] = (1)\left(\frac{1}{2}\right) + (1)\left(\frac{1}{2}\right) = 1
-   $$
-
-2. **Uji $[Q_-, P_-]$:**
-   $$
-   [Q_-, P_-] = (1)\left(\frac{1}{2}\right) + (-1)\left(-\frac{1}{2}\right) = 1
+   \{Q_+, P_+\} = (1)\left(\frac{1}{2}\right) + (1)\left(\frac{1}{2}\right) = 1
    $$
 
-3. **Uji $[Q_+, P_-]$:**
+2. **Uji $\{Q_-, P_-\}$:**
    $$
-   [Q_+, P_-] = (1)\left(\frac{1}{2}\right) + (1)\left(-\frac{1}{2}\right) = 0
+   \{Q_-, P_-\} = (1)\left(\frac{1}{2}\right) + (-1)\left(-\frac{1}{2}\right) = 1
    $$
 
-4. **Uji $[Q_-, P_+]$:**
+3. **Uji $\{Q_+, P_-\}$:**
    $$
-   [Q_-, P_+] = (1)\left(\frac{1}{2}\right) + (-1)\left(\frac{1}{2}\right) = 0
+   \{Q_+, P_-\} = (1)\left(\frac{1}{2}\right) + (1)\left(-\frac{1}{2}\right) = 0
+   $$
+
+4. **Uji $\{Q_-, P_+\}$:**
+   $$
+   \{Q_-, P_+\} = (1)\left(\frac{1}{2}\right) + (-1)\left(\frac{1}{2}\right) = 0
    $$
 
 </details>
@@ -255,15 +255,15 @@ $$
 
 ---
 
-## Hamiltonian Akhir $K$ & Frekuensi Normal
+## Hamiltonian Akhir $H'$ & Frekuensi Normal
 
-Karena $F_2$ tak bergantung waktu ($\frac{\partial F_2}{\partial t} = 0$), Hamiltonian barunya adalah $K = T + V$:
+Karena $F_2$ tak bergantung waktu ($\frac{\partial F_2}{\partial t} = 0$), Hamiltonian barunya adalah $H' = T + V$:
 
 $$
-K(Q_+, Q_-, P_+, P_-) = \left(\frac{P_+^2}{m} + \frac{1}{4}k_0 Q_+^2\right) + \left(\frac{P_-^2}{m} + \frac{1}{4}(k_0 + 2k)Q_-^2\right)
+H'(Q_+, Q_-, P_+, P_-) = \left(\frac{P_+^2}{m} + \frac{1}{4}k_0 Q_+^2\right) + \left(\frac{P_-^2}{m} + \frac{1}{4}(k_0 + 2k)Q_-^2\right)
 $$
 
-Dari persamaan Hamilton $\dot{Q}_\pm = \dfrac{\partial K}{\partial P_\pm} = \dfrac{2}{m}P_\pm$ dan $\dot{P}_\pm = -\dfrac{\partial K}{\partial Q_\pm}$, diperoleh dua osilator harmonik bebas:
+Dari persamaan Hamilton $\dot{Q}_\pm = \dfrac{\partial H'}{\partial P_\pm} = \dfrac{2}{m}P_\pm$ dan $\dot{P}_\pm = -\dfrac{\partial H'}{\partial Q_\pm}$, diperoleh dua osilator harmonik bebas:
 
 $$
 \ddot{Q}_+ + \Omega_+^2 Q_+ = 0, \qquad \ddot{Q}_- + \Omega_-^2 Q_- = 0
