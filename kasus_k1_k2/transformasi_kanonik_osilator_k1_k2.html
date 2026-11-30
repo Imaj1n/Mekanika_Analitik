@@ -307,7 +307,7 @@ Q_+ &amp;= q_1 + q_2, \qquad &amp; Q_- &amp;= q_1 - q_2 \\[6pt]
 P_+ &amp;= \frac{p_1 + p_2}{2}, \qquad &amp; P_- &amp;= \frac{p_1 - p_2}{2}
 \end{aligned}
 \]</span></p>
-<p>Menggunakan definisi <span class="math inline">\(\{Q_i, P_j\}_{q, p} = \dfrac{\partial Q_i}{\partial q_1}\dfrac{\partial P_j}{\partial p_1} + \dfrac{\partial Q_i}{\partial q_2}\dfrac{\partial P_j}{\partial p_2}\)</span>, diperoleh hasil 4 pengujian:</p>
+<p>Menggunakan definisi <em>Poisson bracket</em> <span class="math inline">\(\{Q_i, P_j\}_{q, p} = \sum_{k=1}^{2}\left(\dfrac{\partial Q_i}{\partial q_k}\dfrac{\partial P_j}{\partial p_k} - \dfrac{\partial Q_i}{\partial p_k}\dfrac{\partial P_j}{\partial q_k}\right)\)</span> (dengan <span class="math inline">\(\dfrac{\partial Q_i}{\partial p_k} = 0\)</span> dan <span class="math inline">\(\dfrac{\partial P_j}{\partial q_k} = 0\)</span>), diperoleh hasil 4 pengujian:</p>
 <ul>
 <li><span class="math inline">\(\{Q_+, P_+\} = 1\)</span> dan <span class="math inline">\(\{Q_-, P_-\} = 1\)</span></li>
 <li><span class="math inline">\(\{Q_+, P_-\} = 0\)</span> dan <span class="math inline">\(\{Q_-, P_+\} = 0\)</span></li>
@@ -324,19 +324,20 @@ Detail Penurunan: 4 Pengujian Poisson Bracket <span class="math inline">\(\{Q_i,
 \frac{\partial P_+}{\partial p_1} &amp;= \frac{1}{2}, &amp; \frac{\partial P_+}{\partial p_2} &amp;= \frac{1}{2}, &amp; \frac{\partial P_-}{\partial p_1} &amp;= \frac{1}{2}, &amp; \frac{\partial P_-}{\partial p_2} &amp;= -\frac{1}{2}
 \end{aligned}
 \]</span></p>
+<p>dengan <span class="math inline">\(\dfrac{\partial Q_i}{\partial p_k} = 0\)</span> dan <span class="math inline">\(\dfrac{\partial P_j}{\partial q_k} = 0\)</span> untuk semua <span class="math inline">\(i, j \in \{+, -\}\)</span> dan <span class="math inline">\(k \in \{1, 2\}\)</span>.</p>
 <p><strong>Langkah 2 — Substitusikan ke masing-masing dari 4 pengujian:</strong></p>
 <ol type="1">
 <li><p><strong>Uji <span class="math inline">\(\{Q_+, P_+\}\)</span>:</strong> <span class="math display">\[
-\{Q_+, P_+\} = (1)\left(\frac{1}{2}\right) + (1)\left(\frac{1}{2}\right) = 1
+\{Q_+, P_+\} = \left[(1)\left(\frac{1}{2}\right) - (0)(0)\right] + \left[(1)\left(\frac{1}{2}\right) - (0)(0)\right] = 1
 \]</span></p></li>
 <li><p><strong>Uji <span class="math inline">\(\{Q_-, P_-\}\)</span>:</strong> <span class="math display">\[
-\{Q_-, P_-\} = (1)\left(\frac{1}{2}\right) + (-1)\left(-\frac{1}{2}\right) = 1
+\{Q_-, P_-\} = \left[(1)\left(\frac{1}{2}\right) - (0)(0)\right] + \left[(-1)\left(-\frac{1}{2}\right) - (0)(0)\right] = 1
 \]</span></p></li>
 <li><p><strong>Uji <span class="math inline">\(\{Q_+, P_-\}\)</span>:</strong> <span class="math display">\[
-\{Q_+, P_-\} = (1)\left(\frac{1}{2}\right) + (1)\left(-\frac{1}{2}\right) = 0
+\{Q_+, P_-\} = \left[(1)\left(\frac{1}{2}\right) - (0)(0)\right] + \left[(1)\left(-\frac{1}{2}\right) - (0)(0)\right] = 0
 \]</span></p></li>
 <li><p><strong>Uji <span class="math inline">\(\{Q_-, P_+\}\)</span>:</strong> <span class="math display">\[
-\{Q_-, P_+\} = (1)\left(\frac{1}{2}\right) + (-1)\left(\frac{1}{2}\right) = 0
+\{Q_-, P_+\} = \left[(1)\left(\frac{1}{2}\right) - (0)(0)\right] + \left[(-1)\left(\frac{1}{2}\right) - (0)(0)\right] = 0
 \]</span></p></li>
 </ol>
 </details>
