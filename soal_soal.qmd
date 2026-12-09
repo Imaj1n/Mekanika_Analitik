@@ -1,0 +1,89 @@
+Berikut paket **10 soal latihan EAS** yang diambil dan diadaptasi dari **Goldstein (*Classical Mechanics*, Bab 6, 8, 9)** serta **Lim Yung-Kuo (*Problems and Solutions on Mechanics*)**, mencakup seluruh topik yang sudah kita bahas:
+
+---
+
+### Bagian A: Osilasi Kecil (Goldstein Bab 6 & Lim Yung-Kuo)
+
+1. **Molekul Triatomik Simetris Linear (Goldstein Bab 6)**
+Tiga atom bermassa $m$, $M$, dan $m$ tersusun segaris di sumbu-$x$ dan dihubungkan oleh dua pegas identik berkonstanta $k$ (tanpa gaya luar).
+* Susun energi kinetik $T$ dan potensial $V$ dalam simpangan dari kesetimbangan $(x_1, x_2, x_3)$, lalu tulis matriks $[T]$ dan $[V]$.
+* Cari ketiga frekuensi normalnya (salah satunya harus $\omega_1 = 0$, jelaskan arti fisisnya).
+* Tentukan vektor eigen masing-masing mode.
+
+
+2. **Batang Kaku Tergantung Dua Pegas (Goldstein Bab 6 #11)**
+Sebuah batang seragam bermassa $m$ dan panjang $L = 2\ell$ digantung secara horizontal oleh dua pegas identik berkonstanta $k$ pada kedua ujungnya (momen inersia terhadap pusat massa $I_{\text{cm}} = \frac{1}{3}m\ell^2$). Gunakan koordinat simpangan vertikal pusat massa $y$ dan sudut kemiringan kecil $\theta$ ($\theta \ll 1$).
+* Susun $[T]$ dan $[V]$ untuk osilasi kecil di sekitar kesetimbangan.
+* Tentukan kedua frekuensi normal dan gambarkan/jelaskan arah gerak tiap modenya.
+
+
+3. **Bandul Ganda / *Double Pendulum* (Lim Yung-Kuo)**
+Dua bandul dengan panjang tali sama $l$ dan massa sama $m$ digantung secara seri (massa kedua digantungkan di bawah massa pertama).
+* Dalam aproksimasi sudut kecil ($\theta_1, \theta_2 \ll 1$), turunkan Lagrangian $L$ dan tunjukkan matriks $[T]$ (perhatikan munculnya elemen luar diagonal $T_{12} \neq 0$) serta matriks $[V]$.
+* Hitung kedua frekuensi normal $\omega_1, \omega_2$ dan rasio amplitudo $a_1 / a_2$ pada tiap mode.
+
+
+4. **Dua Manik-Manik Tergandeng pada Kawat Melingkar (Lim Yung-Kuo)**
+Dua manik-manik identik bermassa $m$ meluncur tanpa gesekan pada sebuah kawat lingkaran vertikal berjari-jari $R$. Keduanya dihubungkan oleh sebuah pegas tak bermassa berkonstanta $k$ yang mengikuti kelengkungan kawat dengan panjang alami sama dengan jarak kesetimbangan di dasar lingkaran (sehingga energi pegasnya $V_{\text{pegas}} = \frac{1}{2}kR^2(\theta_1 - \theta_2)^2$).
+* Tentukan $[T]$, $[V]$, dan frekuensi normal untuk osilasi kecil di sekitar $\theta_1 = \theta_2 = 0$.
+
+
+
+---
+
+### Bagian B: Formalisme Hamiltonian & Integral Jacobi (Goldstein Bab 8 & Lim Yung-Kuo)
+
+5. **Manik-Manik pada Kawat Lingkaran yang Berputar (Goldstein Bab 8)**
+Sebuah manik-manik bermassa $m$ meluncur licin pada kawat lingkaran vertikal berjari-jari $R$ yang diputar dengan kecepatan sudut konstan $\Omega$ mengelilingi sumbu vertikal diameternya.
+* Tulis Lagrangian $L(\theta, \dot{\theta})$, di mana $\theta$ adalah sudut terhadap vertikal ke bawah.
+* Tentukan momentum konjugat $p_\theta$ dan susun Hamiltonian $H(\theta, p_\theta)$.
+* Apakah $H$ kekal ($\frac{dH}{dt} = 0$)? Apakah $H$ sama dengan energi mekanik total $T + V$? Jelaskan alasannya menggunakan syarat (a) dan (b) pada materi papan!
+
+
+6. **Bandul Sferis (Lim Yung-Kuo / Goldstein Bab 8)**
+Sebuah partikel bermassa $m$ bergerak bebas di permukaan dalam bola licin berjari-jari $R$ di bawah pengaruh gravitasi $g$ (gunakan koordinat bola $\theta$ dan $\phi$).
+* Tentukan Lagrangian $L$ dan kedua momentum konjugat $p_\theta, p_\phi$.
+* Susun Hamiltonian $H(\theta, \phi, p_\theta, p_\phi)$ dan turunkan keempat Persamaan Kanonik Hamiltonnya.
+* Identifikasi koordinat siklik dan besaran fisis apa yang kekal.
+
+
+7. **Partikel Bermuatan dalam Medan Magnetik Seragam (Goldstein Bab 8)**
+Partikel bermassa $m$ dan muatan $q$ bergerak dalam medan magnetik seragam $\vec{B} = B_0\hat{k}$ dengan potensial vektor $\vec{A} = \frac{1}{2}B_0(-y\hat{i} + x\hat{j})$ dan Lagrangian $L = \frac{1}{2}m(\dot{x}^2 + \dot{y}^2 + \dot{z}^2) + q\vec{v}\cdot\vec{A}$ (dalam satuan SI).
+* Tentukan momentum kanonik $p_x, p_y, p_z$ (perhatikan bahwa $p_i \neq m\dot{x}_i$).
+* Lakukan Transformasi Legendre untuk membuktikan bahwa Hamiltoniannya berbentuk:
+
+$$H = \frac{1}{2m}\left[\left(p_x + \frac{1}{2}qB_0 y\right)^2 + \left(p_y - \frac{1}{2}qB_0 x\right)^2 + p_z^2\right]$$
+
+
+
+
+
+---
+
+### Bagian C: Transformasi Kanonik & Kurung Poisson (Goldstein Bab 9 & Lim Yung-Kuo)
+
+8. **Uji Kanonik & Mencari $F_1$ (Goldstein Bab 9 #4)**
+Diberikan transformasi koordinat 1 derajat kebebasan:
+
+$$Q = \ln\left(\frac{\sin p}{q}\right), \qquad P = q\cot p$$
+
+
+* Buktikan melalui Kurung Poisson $\{Q, P\}_{q,p}$ bahwa transformasi tersebut kanonik.
+* Turunkan fungsi pembangkit $F_1(q, Q)$ yang menghasilkan transformasi tersebut.
+
+
+9. **Variabel Kompleks pada Osilator Harmonik (Goldstein Bab 9 #1)**
+Pertimbangkan transformasi $Q = \mu(q + ip)$ dan $P = \nu(q - ip)$, dengan $\mu$ dan $\nu$ konstanta.
+* Tentukan syarat pada $\mu$ dan $\nu$ agar transformasi ini bersifat kanonik (gunakan $\{Q, P\}_{q,p} = 1$).
+* Untuk Hamiltonian osilator harmonik $H = \frac{p^2}{2m} + \frac{1}{2}m\omega^2 q^2$, tentukan nilai $\mu$ dan $\nu$ pada transformasi $Q = \mu(\sqrt{m\omega}\,q + i\frac{p}{\sqrt{m\omega}})$ dan $P = \nu(\sqrt{m\omega}\,q - i\frac{p}{\sqrt{m\omega}})$ agar $K(Q, P) = i\omega QP$ atau $-\omega QP$ (pilih konvensi yang membuat $\{Q,P\}=1$).
+
+
+10. **Transformasi Kanonik Bergantung Waktu $F_2(q, P, t)$ (Lim Yung-Kuo / Goldstein Bab 9)**
+Sebuah benda bermassa $m$ jatuh bebas vertikal dengan Hamiltonian $H(q, p) = \frac{p^2}{2m} + mgq$. Diberikan fungsi pembangkit yang bergantung waktu:
+
+$$F_2(q, P, t) = \left(q + \frac{1}{2}gt^2\right)P - mgtq$$
+
+
+* Tentukan hubungan $(q, p) \leftrightarrow (Q, P)$.
+* Hitung Hamiltonian baru $K(Q, P, t) = H + \frac{\partial F_2}{\partial t}$ dan tunjukkan bahwa $Q$ menjadi koordinat siklik.
+* Gunakan Persamaan Kanonik Hamilton untuk $K$ guna menemukan $q(t)$.
