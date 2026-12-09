@@ -20,7 +20,7 @@ Dokumen ini disusun ulang secara runut dari catatan materi EAS dengan empat bagi
 1. **Bagian I — Osilasi Kecil (*Small Oscillations*):** dari kasus 1 dimensi, generalisasi $n$ derajat kebebasan dalam bentuk matriks, pembuktian ortogonalitas mode normal, hingga 4 contoh soal lengkap.
 2. **Bagian II — Transformasi Kanonik Osilator Harmonik ($F_1$):** pemilihan fungsi pembangkit $F_1(q, Q)$, penurunan transformasi $(q,p) \leftrightarrow (Q,P)$, verifikasi *Poisson bracket*, dan penyelesaian gerak tanpa persamaan diferensial orde 2.
 3. **Bagian III — Dekoupling Dua Osilator Tergandeng via Transformasi Kanonik ($F_2$):** 4 tipe fungsi pembangkit, bentuk umum $F_2$ pada transformasi titik, representasi vektor–matriks (rotasi dan *scaling* massa) pada $H$ dan $K$, uji 4 *Poisson bracket*, penentuan sudut $\theta$, hingga verifikasi kesamaan frekuensi normal $\Omega_{1,2}^2 = \omega_{\pm}^2$.
-4. **Bagian IV — Soal-Soal Latihan EAS & Pembahasan Lengkap:** 10 soal latihan (Goldstein & Lim Yung-Kuo) beserta solusi langkah demi langkah.
+4. **Bagian IV — Soal-Soal Latihan EAS & Pembahasan Lengkap:** 11 soal latihan (Goldstein & Lim Yung-Kuo) beserta solusi langkah demi langkah.
 
 ---
 
@@ -729,7 +729,7 @@ $$
 
 # Soal-Soal Latihan EAS & Pembahasan Lengkap
 
-Paket **10 soal latihan EAS** yang diadaptasi dari **Goldstein (*Classical Mechanics*, Bab 6, 8, 9)** serta **Lim Yung-Kuo (*Problems and Solutions on Mechanics*)**, lengkap dengan pembahasannya.
+Paket **11 soal latihan EAS** yang diadaptasi dari **Goldstein (*Classical Mechanics*, Bab 6, 8, 9)** serta **Lim Yung-Kuo (*Problems and Solutions on Mechanics*)**, lengkap dengan pembahasannya.
 
 ## Bagian A: Osilasi Kecil (Goldstein Bab 6 & Lim Yung-Kuo)
 
@@ -842,9 +842,49 @@ Dua manik-manik identik bermassa $m$ meluncur tanpa gesekan pada sebuah kawat li
 
 ---
 
+### Soal 5: Partikel 2D dalam Medan Potensial Terkopel
+
+Sebuah partikel bermassa $m$ bergerak pada bidang horizontal $(x, y)$ di dalam medan potensial:
+
+$$
+V(x, y) = \frac{1}{2}k\left(5x^2 - 6xy + 5y^2\right) \qquad (k > 0)
+$$
+
+1. Tentukan titik kesetimbangan stabil $(x_0, y_0)$.
+2. Susun matriks energi kinetik $[T]$ dan matriks energi potensial $[V]$.
+3. Cari frekuensi-frekuensi normal $\omega_1$ dan $\omega_2$ melalui persamaan karakteristik $\det([V] - \omega^2[T]) = 0$.
+4. Tentukan vektor eigen ternormalisasi $[a_1]$ dan $[a_2]$ yang memenuhi $[a_l]^t[T][a_{l'}] = \delta_{ll'}$.
+
+::: {.callout-note collapse="true" title="Pembahasan & Solusi Lengkap Soal 5"}
+1. **Titik Kesetimbangan Stabil $(x_0, y_0)$:**
+   Syarat stasioner $\dfrac{\partial V}{\partial x} = 0$ dan $\dfrac{\partial V}{\partial y} = 0$:
+   $$\frac{\partial V}{\partial x} = k(5x - 3y) = 0, \qquad \frac{\partial V}{\partial y} = k(-3x + 5y) = 0 \implies (x_0, y_0) = (0, 0)$$
+   Uji kestabilan (matriks Hessian $[V]$):
+   $$V_{xx} = 5k > 0, \qquad \det([V]) = (5k)(5k) - (-3k)^2 = 16k^2 > 0$$
+   Karena $V_{xx} > 0$ dan $\det([V]) > 0$, titik $(0, 0)$ adalah **titik kesetimbangan stabil** (minimum lokal).
+
+2. **Matriks $[T]$ dan $[V]$:**
+   $$T = \frac{1}{2}m\dot{x}^2 + \frac{1}{2}m\dot{y}^2 \implies [T] = \begin{pmatrix} m & 0 \\ 0 & m \end{pmatrix}$$
+   $$V = \frac{1}{2}k\left(5x^2 - 3xy - 3yx + 5y^2\right) \implies [V] = \begin{pmatrix} 5k & -3k \\ -3k & 5k \end{pmatrix}$$
+
+3. **Frekuensi Normal ($\det([V] - \omega^2[T]) = 0$):**
+   $$\begin{vmatrix} 5k - m\omega^2 & -3k \\ -3k & 5k - m\omega^2 \end{vmatrix} = 0 \implies (5k - m\omega^2)^2 - 9k^2 = 0 \implies 5k - m\omega^2 = \pm 3k$$
+   * $m\omega_1^2 = 5k - 3k = 2k \implies \omega_1 = \sqrt{\dfrac{2k}{m}}$
+   * $m\omega_2^2 = 5k + 3k = 8k \implies \omega_2 = \sqrt{\dfrac{8k}{m}} = 2\sqrt{\dfrac{2k}{m}}$
+
+4. **Vektor Eigen Ternormalisasi ($[a_l]^t[T][a_{l'}] = \delta_{ll'}$):**
+   * Untuk $\omega_1^2 = 2k/m$: $\begin{pmatrix} 3k & -3k \\ -3k & 3k \end{pmatrix}\begin{pmatrix} a_{11} \\ a_{21} \end{pmatrix} = 0 \implies a_{11} = a_{21} = c$.
+     Dari $m(c^2 + c^2) = 1 \implies c = \dfrac{1}{\sqrt{2m}}$, sehingga $[a_1] = \dfrac{1}{\sqrt{2m}}\begin{pmatrix} 1 \\ 1 \end{pmatrix}$.
+   * Untuk $\omega_2^2 = 8k/m$: $\begin{pmatrix} -3k & -3k \\ -3k & -3k \end{pmatrix}\begin{pmatrix} a_{12} \\ a_{22} \end{pmatrix} = 0 \implies a_{22} = -a_{12}$.
+     Dari $2ma_{12}^2 = 1 \implies a_{12} = \dfrac{1}{\sqrt{2m}}$, sehingga $[a_2] = \dfrac{1}{\sqrt{2m}}\begin{pmatrix} 1 \\ -1 \end{pmatrix}$.
+   * Cek ortogonalitas: $[a_1]^t[T][a_2] = \dfrac{1}{2m}(m - m) = 0$.
+:::
+
+---
+
 ## Bagian B: Formalisme Hamiltonian & Integral Jacobi
 
-### Soal 5: Manik-Manik pada Kawat Lingkaran yang Berputar
+### Soal 6: Manik-Manik pada Kawat Lingkaran yang Berputar
 
 Sebuah manik-manik bermassa $m$ meluncur licin pada kawat lingkaran vertikal berjari-jari $R$ yang diputar dengan kecepatan sudut konstan $\Omega$ mengelilingi sumbu vertikal diameternya.
 
@@ -854,7 +894,7 @@ Sebuah manik-manik bermassa $m$ meluncur licin pada kawat lingkaran vertikal ber
 * Tentukan momentum konjugat $p_\theta$ dan susun Hamiltonian $H(\theta, p_\theta)$.
 * Apakah $H$ kekal ($\frac{dH}{dt} = 0$)? Apakah $H$ sama dengan energi mekanik total $T + V$? Jelaskan alasannya.
 
-::: {.callout-note collapse="true" title="Pembahasan & Solusi Lengkap Soal 5"}
+::: {.callout-note collapse="true" title="Pembahasan & Solusi Lengkap Soal 6"}
 1. **Lagrangian $L(\theta, \dot{\theta})$:**
    Dalam koordinat bola dengan $\dot{\phi} = \Omega$:
    $$T = \frac{1}{2}mR^2\left(\dot{\theta}^2 + \Omega^2\sin^2\theta\right), \qquad V = -mgR\cos\theta$$
@@ -871,7 +911,7 @@ Sebuah manik-manik bermassa $m$ meluncur licin pada kawat lingkaran vertikal ber
 
 ---
 
-### Soal 6: Bandul Sferis
+### Soal 7: Bandul Sferis
 
 Sebuah partikel bermassa $m$ bergerak bebas di permukaan dalam bola licin berjari-jari $R$ di bawah pengaruh gravitasi $g$ (koordinat bola $\theta$ dan $\phi$).
 
@@ -879,7 +919,7 @@ Sebuah partikel bermassa $m$ bergerak bebas di permukaan dalam bola licin berjar
 * Susun Hamiltonian $H(\theta, \phi, p_\theta, p_\phi)$ dan turunkan keempat Persamaan Kanonik Hamiltonnya.
 * Identifikasi koordinat siklik dan besaran fisis apa yang kekal.
 
-::: {.callout-note collapse="true" title="Pembahasan & Solusi Lengkap Soal 6"}
+::: {.callout-note collapse="true" title="Pembahasan & Solusi Lengkap Soal 7"}
 1. **Lagrangian dan Momentum Konjugat:**
    $$L = \frac{1}{2}mR^2\left(\dot{\theta}^2 + \sin^2\theta\,\dot{\phi}^2\right) + mgR\cos\theta$$
    $$p_\theta = \frac{\partial L}{\partial \dot{\theta}} = mR^2\dot{\theta}, \qquad p_\phi = \frac{\partial L}{\partial \dot{\phi}} = mR^2\sin^2\theta\,\dot{\phi}$$
@@ -897,7 +937,7 @@ Sebuah partikel bermassa $m$ bergerak bebas di permukaan dalam bola licin berjar
 
 ---
 
-### Soal 7: Partikel Bermuatan dalam Medan Magnetik Seragam
+### Soal 8: Partikel Bermuatan dalam Medan Magnetik Seragam
 
 Partikel bermassa $m$ dan muatan $q$ bergerak dalam medan magnetik seragam $\vec{B} = B_0\hat{k}$ dengan potensial vektor $\vec{A} = \frac{1}{2}B_0(-y\hat{i} + x\hat{j})$ dan Lagrangian $L = \frac{1}{2}m(\dot{x}^2 + \dot{y}^2 + \dot{z}^2) + q\vec{v}\cdot\vec{A}$.
 
@@ -905,7 +945,7 @@ Partikel bermassa $m$ dan muatan $q$ bergerak dalam medan magnetik seragam $\vec
 * Lakukan Transformasi Legendre untuk membuktikan Hamiltoniannya berbentuk:
   $$H = \frac{1}{2m}\left[\left(p_x + \frac{1}{2}qB_0 y\right)^2 + \left(p_y - \frac{1}{2}qB_0 x\right)^2 + p_z^2\right]$$
 
-::: {.callout-note collapse="true" title="Pembahasan & Solusi Lengkap Soal 7"}
+::: {.callout-note collapse="true" title="Pembahasan & Solusi Lengkap Soal 8"}
 1. **Momentum Kanonik:**
    $$L = \frac{1}{2}m(\dot{x}^2 + \dot{y}^2 + \dot{z}^2) + \frac{1}{2}qB_0(-y\dot{x} + x\dot{y})$$
    $$p_x = \frac{\partial L}{\partial \dot{x}} = m\dot{x} - \frac{1}{2}qB_0 y \implies \dot{x} = \frac{1}{m}\left(p_x + \frac{1}{2}qB_0 y\right)$$
@@ -928,7 +968,7 @@ Partikel bermassa $m$ dan muatan $q$ bergerak dalam medan magnetik seragam $\vec
 
 ## Bagian C: Transformasi Kanonik & Kurung Poisson
 
-### Soal 8: Uji Kanonik & Mencari $F_1$
+### Soal 9: Uji Kanonik & Mencari $F_1$
 
 Diberikan transformasi 1 derajat kebebasan:
 
@@ -939,7 +979,7 @@ $$
 * Buktikan melalui Kurung Poisson $\{Q, P\}_{q,p}$ bahwa transformasi tersebut kanonik.
 * Turunkan fungsi pembangkit $F_1(q, Q)$ yang menghasilkan transformasi tersebut.
 
-::: {.callout-note collapse="true" title="Pembahasan & Solusi Lengkap Soal 8"}
+::: {.callout-note collapse="true" title="Pembahasan & Solusi Lengkap Soal 9"}
 1. **Uji Kurung Poisson $\{Q, P\}_{q,p} = 1$:**
    $$\frac{\partial Q}{\partial q} = -\frac{1}{q}, \quad \frac{\partial Q}{\partial p} = \cot p, \qquad \frac{\partial P}{\partial q} = \cot p, \quad \frac{\partial P}{\partial p} = -\frac{q}{\sin^2 p}$$
    $$\{Q, P\}_{q,p} = \left(-\frac{1}{q}\right)\left(-\frac{q}{\sin^2 p}\right) - (\cot p)(\cot p) = \frac{1}{\sin^2 p} - \frac{\cos^2 p}{\sin^2 p} = \frac{1 - \cos^2 p}{\sin^2 p} = 1$$
@@ -954,14 +994,14 @@ $$
 
 ---
 
-### Soal 9: Variabel Kompleks pada Osilator Harmonik
+### Soal 10: Variabel Kompleks pada Osilator Harmonik
 
 Pertimbangkan transformasi $Q = \mu(q + ip)$ dan $P = \nu(q - ip)$, dengan $\mu$ dan $\nu$ konstanta.
 
 * Tentukan syarat pada $\mu$ dan $\nu$ agar transformasi ini bersifat kanonik (gunakan $\{Q, P\}_{q,p} = 1$).
 * Untuk $H = \frac{p^2}{2m} + \frac{1}{2}m\omega^2 q^2$, tentukan nilai $\mu$ dan $\nu$ pada transformasi $Q = \mu\left(\sqrt{m\omega}\,q + i\frac{p}{\sqrt{m\omega}}\right)$ dan $P = \nu\left(\sqrt{m\omega}\,q - i\frac{p}{\sqrt{m\omega}}\right)$ agar $K(Q, P)$ berbentuk konstanta kali $QP$ dan memenuhi $\{Q,P\} = 1$.
 
-::: {.callout-note collapse="true" title="Pembahasan & Solusi Lengkap Soal 9"}
+::: {.callout-note collapse="true" title="Pembahasan & Solusi Lengkap Soal 10"}
 1. **Syarat Kanonik pada $\mu$ dan $\nu$:**
    $$\{Q, P\}_{q,p} = \frac{\partial Q}{\partial q}\frac{\partial P}{\partial p} - \frac{\partial Q}{\partial p}\frac{\partial P}{\partial q} = \mu(-i\nu) - (i\mu)\nu = -2i\mu\nu = 1 \implies \mu\nu = \frac{i}{2}$$
 
@@ -976,7 +1016,7 @@ Pertimbangkan transformasi $Q = \mu(q + ip)$ dan $P = \nu(q - ip)$, dengan $\mu$
 
 ---
 
-### Soal 10: Transformasi Kanonik Bergantung Waktu $F_2(q, P, t)$
+### Soal 11: Transformasi Kanonik Bergantung Waktu $F_2(q, P, t)$
 
 Sebuah benda bermassa $m$ jatuh bebas vertikal dengan $H(q, p) = \frac{p^2}{2m} + mgq$. Diberikan:
 
@@ -988,7 +1028,7 @@ $$
 * Hitung Hamiltonian baru $K(Q, P, t) = H + \frac{\partial F_2}{\partial t}$ dan tunjukkan bahwa $Q$ menjadi koordinat siklik.
 * Gunakan Persamaan Kanonik Hamilton untuk $K$ guna menemukan $q(t)$.
 
-::: {.callout-note collapse="true" title="Pembahasan & Solusi Lengkap Soal 10"}
+::: {.callout-note collapse="true" title="Pembahasan & Solusi Lengkap Soal 11"}
 1. **Hubungan $(q, p) \leftrightarrow (Q, P)$:**
    $$p = \frac{\partial F_2}{\partial q} = P - mgt \implies P = p + mgt$$
    $$Q = \frac{\partial F_2}{\partial P} = q + \frac{1}{2}gt^2 \implies q = Q - \frac{1}{2}gt^2$$
